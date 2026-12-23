@@ -83,7 +83,7 @@ export async function renderReviewView(container, app) {
           <div class="viewer-stage" id="viewer-stage">
             ${
               activeView
-                ? `<img id="paper-img" src="/media/papers/${encodeURI(activeView.path)}" alt="${esc(activeView.label)}" style="width:${Math.round(620 * zoom)}px; transform:rotate(${rotation}deg);" />`
+                ? `<img id="paper-img" src="/media/papers/${encodeURI(activeView.path)}" alt="${esc(activeView.label)}" style="width:${Math.round(100 * zoom)}%; transform:rotate(${rotation}deg);" />`
                 : `<div style="color:#cbd5e1; padding:40px;">Không có ảnh bài scan.</div>`
             }
           </div>
@@ -297,7 +297,7 @@ export async function renderReviewView(container, app) {
                       }
                       <div class="field">
                         <label>Nhận xét / giải trình điểm</label>
-                        <input class="input" data-essay-feedback="${ei}" value="${esc(eq.feedback || "")}" />
+                        <textarea class="textarea" rows="2" style="min-height:52px;" data-essay-feedback="${ei}">${esc(eq.feedback || "")}</textarea>
                       </div>
                     </div>
                   `;

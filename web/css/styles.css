@@ -399,6 +399,8 @@ html, body {
   border-radius: 99px;
   background: var(--bg-subtle);
   color: var(--ink-secondary);
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .tag-accent { background: var(--accent-soft); color: var(--accent); }
@@ -754,15 +756,12 @@ table.data-table tr.row-warn {
   height: calc(100vh - 200px);
   min-height: 520px;
   overflow: auto;
-  display: flex;
-  align-items: flex-start;
-  justify-content: center;
-  padding: 16px;
+  padding: 14px;
+  text-align: center;
 }
 
 .viewer-stage img {
-  display: block;
-  max-width: none;
+  display: inline-block;
   box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
   border-radius: 3px;
   transform-origin: center top;
