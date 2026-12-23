@@ -1,0 +1,18 @@
+services:
+  chamdiem:
+    build: .
+    container_name: chamdiem-tudong
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      - APP_HOST=0.0.0.0
+      - APP_PORT=8000
+      - DATA_DIR=/app/data
+      - SCAN_INBOX_DIR=/app/data/scan_inbox
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
+      - GEMINI_MODEL=${GEMINI_MODEL:-gemini-2.5-flash}
+    volumes:
+      - ./data:/app/data
+      # Chia sẻ thư mục ./scan_inbox qua SMB/FTP trên máy chủ LAN cho máy photocopy scan 2 mặt vào đây:
+      - ./scan_inbox:/app/data/scan_inbox
